@@ -1,15 +1,31 @@
 const express = require("express");
 const router = express.Router();
 
-let items = [
-  { id: 1, name: "Arroz", done: false },
-  { id: 2, name: "Leite", done: true }
-];
+let usersItems = {
+  "admin@gmail.com": [
+    { id: 1, name: "Arroz", done: false }
+  ],
+  "user@gmail.com": [
+    { id: 2, name: "Leite", done: true }
+  ]
+};
 
-router.get("/", (req, res) => {
-  res.json(items);
+router.use((req, res, next) => {
+  const email = req.headers["user-email"];
+
+  if (!email) return res.status(401).send("No user");
+
+  if (!usersItems[email]) {
+    usersItems[email] = [];
+  }
+
+  req.userEmail = email;
+  next();
 });
 
+router.get("/", (req, res) => {
+  res.json(usersItems[req.userEmail]);
+});
 
 router.post("/", (req, res) => {
   const newItem = {
@@ -18,15 +34,15 @@ router.post("/", (req, res) => {
     done: false
   };
 
-  items.push(newItem);
+  usersItems[req.userEmail].push(newItem);
   res.json(newItem);
 });
 
-
 router.put("/:id", (req, res) => {
   const id = parseInt(req.params.id);
-  const item = items.find(i => i.id === id);
+  const items = usersItems[req.userEmail];
 
+  const item = items.find(i => i.id === id);
   if (!item) return res.status(404).send("Not found");
 
   if (req.body.name) {
@@ -38,10 +54,11 @@ router.put("/:id", (req, res) => {
   res.json(item);
 });
 
-
 router.delete("/:id", (req, res) => {
   const id = parseInt(req.params.id);
-  items = items.filter(i => i.id !== id);
+
+  usersItems[req.userEmail] =
+    usersItems[req.userEmail].filter(i => i.id !== id);
 
   res.send("Deleted");
 });

@@ -1,0 +1,44 @@
+.container {
+  max-width: 420px;
+  margin: 50px auto;
+  padding: 25px;
+  font-family: Arial;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+}
+
+.title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.inputBox {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.input {
+  flex: 1;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+}
+
+.addBtn {
+  padding: 10px;
+  background: #6366F1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  background: #f9fafb;
+  margin-bottom: 8px;
+  border-radius: 8px;
+}
